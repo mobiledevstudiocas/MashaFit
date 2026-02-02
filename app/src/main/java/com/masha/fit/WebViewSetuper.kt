@@ -24,6 +24,7 @@ object WebViewSetuper {
     var onPageLoaded: (() -> Unit)? = null
     var isLoaded: Boolean = false
         private set
+    var cursorView: CursorView? = null
 
     fun addWebViewClient(webView: WebView) {
         val cookieManager = CookieManager.getInstance()
@@ -93,6 +94,22 @@ object WebViewSetuper {
                     )
                 )
 
+                // 2. Работа с курсором
+                cursorView?.let { cursor ->
+                    // Удаляем курсор из старого родителя (важно!), чтобы не упасть с ошибкой
+                    (cursor.parent as? ViewGroup)?.removeView(cursor)
+
+                    // Добавляем его в DecorView ПОВЕРХ видео
+                    decorView.addView(cursor)
+
+                    // Принудительно поднимаем на самый верхний слой Z-оси
+                    cursor.bringToFront()
+
+                    // Важно для TV: курсор не должен забирать фокус, иначе плеер не будет слушаться пульта
+                    cursor.isFocusable = false
+                    cursor.isClickable = false
+                }
+
                 (webView.context as AppCompatActivity).window.decorView.systemUiVisibility =
                     View.SYSTEM_UI_FLAG_FULLSCREEN or
                             View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
@@ -112,6 +129,12 @@ object WebViewSetuper {
                 (webView.context as AppCompatActivity).requestedOrientation = originalOrientation
 
                 customView = null
+                // 2. Возвращаем курсор на место (например, в ваш основной Layout)
+                cursorView?.let { cursor ->
+                    decorView.removeView(cursor)
+                    // Замените 'mainBinding.root' на ваш контейнер, где курсор живет обычно
+                    // mainBinding.yourMainContainer.addView(cursor)
+                }
                 customViewCallback?.onCustomViewHidden()
                 customViewCallback = null
             }
