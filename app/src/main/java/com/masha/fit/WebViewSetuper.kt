@@ -25,6 +25,7 @@ object WebViewSetuper {
     var isLoaded: Boolean = false
         private set
     var cursorView: CursorView? = null
+    var onFullscreenClosed: (() -> Unit)? = null
 
     fun addWebViewClient(webView: WebView) {
         val cookieManager = CookieManager.getInstance()
@@ -152,6 +153,8 @@ object WebViewSetuper {
                 }
                 customViewCallback?.onCustomViewHidden()
                 customViewCallback = null
+
+                onFullscreenClosed?.invoke()
             }
         }
     }

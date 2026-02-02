@@ -84,6 +84,8 @@ class MainActivity : AppCompatActivity() {
         WebViewSetuper.onPageLoaded = {
             onWebViewPageLoaded()
         }
+
+        WebViewSetuper.onFullscreenClosed = { addCursorView() }
     }
 
     private fun addCursorView() {
