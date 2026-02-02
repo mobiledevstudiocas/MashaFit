@@ -1,0 +1,4 @@
+<resources>
+
+    <style name="Theme.MashaFit" parent="Theme.AppCompat.Light.NoActionBar" />
+</resources>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "931446399038",
+    "project_id": "mashafit",
+    "storage_bucket": "mashafit.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:931446399038:android:01b323b7d0067a6dcf316f",
+        "android_client_info": {
+          "package_name": "com.masha.fit"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDpdSHYmqFWX3KDX0k2ZjwfjicrdfvZH54"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
