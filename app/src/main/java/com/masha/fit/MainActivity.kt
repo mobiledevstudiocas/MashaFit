@@ -13,6 +13,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
@@ -31,7 +32,7 @@ class MainActivity : AppCompatActivity() {
     private val cursorSpeed = 30
     private val scrollSpeed = 40
     private val edgeThreshold = 80
-    private val URL = "https://lk.masha.fit/pl/teach/control/lesson/view?id=254696590&editMode=0" .. // TODO убрать это
+    private val URL = "https://lk.masha.fit/pl/teach/control/lesson/view?id=254696590&editMode=0" // TODO убрать это
 
     private val handler = Handler(Looper.getMainLooper())
     private var autoScrollRunnable: Runnable? = null
@@ -198,7 +199,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        return webView.dispatchKeyEvent(event) || super.dispatchKeyEvent(event)
+        return (WebViewSetuper.customView ?: webView).dispatchKeyEvent(event) || super.dispatchKeyEvent(event)
     }
 
     private fun handleDpadEvent(event: KeyEvent, direction: ScrollDirection) {
@@ -353,8 +354,8 @@ class MainActivity : AppCompatActivity() {
             0
         )
 
-        webView.dispatchTouchEvent(downEvent)
-        webView.dispatchTouchEvent(upEvent)
+        (WebViewSetuper.customView ?: webView).dispatchTouchEvent(downEvent)
+        (WebViewSetuper.customView ?: webView).dispatchTouchEvent(upEvent)
 
         downEvent.recycle()
         upEvent.recycle()

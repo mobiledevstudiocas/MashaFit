@@ -16,7 +16,7 @@ import androidx.appcompat.app.AppCompatActivity
 @SuppressLint("StaticFieldLeak")
 object WebViewSetuper {
 
-    private var customView: View? = null
+    var customView: View? = null
     private var customViewCallback: WebChromeClient.CustomViewCallback? = null
     private var originalSystemUiVisibility: Int = 0
     private var originalOrientation: Int = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
@@ -93,6 +93,9 @@ object WebViewSetuper {
                         ViewGroup.LayoutParams.MATCH_PARENT
                     )
                 )
+                customView?.isFocusable = true
+                customView?.isFocusableInTouchMode = true
+                customView?.requestFocus()
 
                 // 2. Работа с курсором
                 cursorView?.let { cursor ->
@@ -117,6 +120,18 @@ object WebViewSetuper {
 
                 (webView.context as AppCompatActivity).requestedOrientation =
                     ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+
+                cursorView?.let { cursor ->
+                    val parent = cursor.parent as? ViewGroup
+                    parent?.removeView(cursor)
+
+                    // Добавляем в самый верх
+                    decorView.addView(cursor)
+                    cursor.bringToFront()
+
+                    // Важно: даем плееру фокус, иначе кнопки пульта могут не работать
+                    customView?.requestFocus()
+                }
             }
 
             override fun onHideCustomView() {
