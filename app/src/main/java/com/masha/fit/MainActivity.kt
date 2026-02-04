@@ -32,7 +32,7 @@ class MainActivity : AppCompatActivity() {
     private val cursorSpeed = 30
     private val scrollSpeed = 40
     private val edgeThreshold = 80
-    private val URL = "https://lk.masha.fit/pl/teach/control/lesson/view?id=254696590&editMode=0" // TODO убрать это
+    private val URL = "https://lk.masha.fit"
 
     private val handler = Handler(Looper.getMainLooper())
     private var autoScrollRunnable: Runnable? = null
