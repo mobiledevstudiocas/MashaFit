@@ -364,6 +364,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun handleBackPressed(): Boolean {
+        if (WebViewSetuper.customView != null) {
+            println("log_wdgt: go back")
+            webView.webChromeClient?.onHideCustomView()
+            return true
+        }
         if (HistoryInterface.size() > 1) {
             HistoryInterface.pop()
             val url = HistoryInterface.peek()
@@ -374,15 +379,18 @@ class MainActivity : AppCompatActivity() {
         }
 
         if (webView.canGoBack()) {
+            println("log_wdgt: can back")
             webView.goBack()
             return true
         } else {
-            finish()
+            println("log_wdgt: no can back")
+            //finish()
             return true
         }
     }
 
     override fun onBackPressed() {
+        println("log_wdgt: back")
         stopAutoScroll()
         handleBackPressed()
     }

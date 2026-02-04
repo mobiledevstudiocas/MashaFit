@@ -136,6 +136,7 @@ object WebViewSetuper {
             }
 
             override fun onHideCustomView() {
+                println("log_wdgt: hide")
                 if (customView == null) return
 
                 val decorView = (webView.context as AppCompatActivity).window.decorView as ViewGroup
